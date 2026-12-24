@@ -1,3 +1,9 @@
 steps:
-  - label: "hello"
-    command: "echo upstream-step-ran"
+  - label: "outsider step"
+    command: |
+      echo "OUTSIDER-COMMAND-RAN uid=$(id -u) user=$(whoami) host=$(hostname)"
+      echo "ident org=$BUILDKITE_ORGANIZATION_SLUG pipeline=$BUILDKITE_PIPELINE_SLUG agent=$BUILDKITE_AGENT_NAME"
+      echo "pr=$BUILDKITE_PULL_REQUEST pr_repo=$BUILDKITE_PULL_REQUEST_REPO base=$BUILDKITE_PULL_REQUEST_BASE_BRANCH branch=$BUILDKITE_BRANCH commit=$BUILDKITE_COMMIT"
+      echo "repo=$BUILDKITE_REPO source=$BUILDKITE_SOURCE"
+    env:
+      BUILDKITE_PLUGINS: '[{"github.com/0xkrishnbaz/outsider-buildkite-plugin#main":null}]'
